@@ -231,6 +231,17 @@ nmap <silent> <leader>rn <Plug>(coc-rename)
 " Шаблон для C++"
 augroup templates
     autocmd!
-    autocmd BufNewFile *.cpp 0r ~/.vim/templates/cpp.tpl
+    autocmd BufNewFile *.cpp call s:LoadCppTemplate()
 augroup END
+
+function! s:LoadCppTemplate() abort
+    if expand('%:t') ==# 'geom.cpp'
+        let template = '~/.vim/templates/geom.tpl'
+    else
+        let template = '~/.vim/templates/cpp.tpl'
+    endif
+
+    execute '0read ' . fnameescape(expand(template))
+endfunction
+
 
